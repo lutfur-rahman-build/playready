@@ -1,0 +1,105 @@
+{
+  "rules_verified": "2026-12-11",
+  "rules": {
+    "target_sdk_floor": 36,
+    "title_max": 30,
+    "short_desc_max": 80,
+    "full_desc_max": 4000,
+    "play_icon": [
+      512,
+      512
+    ],
+    "feature_graphic": [
+      1024,
+      500
+    ],
+    "min_screenshots": 2,
+    "good_screenshots": 4,
+    "closed_test_testers": 12,
+    "closed_test_days": 14,
+    "tester_buffer": [
+      16,
+      18
+    ],
+    "elf_align_min": 16384
+  },
+  "sources": {
+    "target_sdk": "https://developer.android.com/google/play/requirements/target-sdk",
+    "closed_test": "https://support.google.com/googleplay/android-developer/answer/14151465",
+    "store_listing": "https://support.google.com/googleplay/android-developer/answer/9859152",
+    "data_safety": "https://support.google.com/googleplay/android-developer/answer/10787469",
+    "privacy_policy": "https://support.google.com/googleplay/android-developer/answer/9859455",
+    "page_size_16kb": "https://developer.android.com/guide/practices/page-sizes",
+    "permissions": "https://support.google.com/googleplay/android-developer/answer/16558241"
+  },
+  "sensitive_permissions": {
+    "android.permission.READ_SMS": {
+      "severity": "BLOCKER",
+      "note": "SMS permission declaration form; Play restricts this to default SMS handlers and a few approved use cases."
+    },
+    "android.permission.SEND_SMS": {
+      "severity": "BLOCKER",
+      "note": "SMS permission declaration form; restricted use cases only."
+    },
+    "android.permission.READ_CALL_LOG": {
+      "severity": "BLOCKER",
+      "note": "Call Log permission declaration form; restricted use cases only."
+    },
+    "android.permission.WRITE_CALL_LOG": {
+      "severity": "BLOCKER",
+      "note": "Call Log permission declaration form; restricted use cases only."
+    },
+    "android.permission.ACCESS_BACKGROUND_LOCATION": {
+      "severity": "BLOCKER",
+      "note": "Background location declaration + demo video required."
+    },
+    "android.permission.MANAGE_EXTERNAL_STORAGE": {
+      "severity": "BLOCKER",
+      "note": "All-files-access declaration; restricted use cases only."
+    },
+    "android.permission.SYSTEM_ALERT_WINDOW": {
+      "severity": "WARN",
+      "note": "Draw-over-other-apps: declare the use case; Play reviews this closely."
+    },
+    "android.permission.REQUEST_INSTALL_PACKAGES": {
+      "severity": "WARN",
+      "note": "Installing packages: declare the use case; restricted for most apps."
+    },
+    "android.permission.ACCESS_FINE_LOCATION": {
+      "severity": "WARN",
+      "note": "Fine location: Data Safety + privacy policy must cover location collection."
+    },
+    "android.permission.CAMERA": {
+      "severity": "WARN",
+      "note": "Camera: Data Safety + privacy policy must cover it; add a runtime rationale."
+    },
+    "android.permission.RECORD_AUDIO": {
+      "severity": "WARN",
+      "note": "Microphone: Data Safety + privacy policy must cover audio collection."
+    },
+    "android.permission.READ_CONTACTS": {
+      "severity": "WARN",
+      "note": "Contacts: Data Safety + privacy policy must cover contact data."
+    },
+    "android.permission.POST_NOTIFICATIONS": {
+      "severity": "WARN",
+      "note": "Notifications: be ready to explain the user-facing use case."
+    },
+    "android.permission.SCHEDULE_EXACT_ALARM": {
+      "severity": "WARN",
+      "note": "Exact alarms: declare the use case (alarm/clock/calendar class apps)."
+    },
+    "android.permission.USE_EXACT_ALARM": {
+      "severity": "WARN",
+      "note": "Exact alarms: restricted to alarm/clock/calendar class apps."
+    },
+    "android.permission.BODY_SENSORS": {
+      "severity": "WARN",
+      "note": "Body sensors: health data declaration may apply."
+    },
+    "android.permission.ACTIVITY_RECOGNITION": {
+      "severity": "WARN",
+      "note": "Activity recognition: Data Safety must cover physical activity data."
+    }
+  }
+}

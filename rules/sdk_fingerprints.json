@@ -1,0 +1,54 @@
+{
+  "play-services-ads": {
+    "sdk": "Google AdMob",
+    "data_safety": "Collects advertising ID + device info; Ads declaration = Yes."
+  },
+  "firebase-analytics": {
+    "sdk": "Firebase Analytics",
+    "data_safety": "Collects app interactions + device IDs."
+  },
+  "firebase-crashlytics": {
+    "sdk": "Firebase Crashlytics",
+    "data_safety": "Collects crash logs + device info."
+  },
+  "firebase-auth": {
+    "sdk": "Firebase Auth",
+    "data_safety": "Collects account identifiers (email/phone depending on providers)."
+  },
+  "firebase-firestore": {
+    "sdk": "Cloud Firestore",
+    "data_safety": "User content stored in cloud; declare data collection + deletion path."
+  },
+  "firebase-messaging": {
+    "sdk": "Firebase Cloud Messaging",
+    "data_safety": "Push token / device identifier."
+  },
+  "play-services-location": {
+    "sdk": "Play Services Location",
+    "data_safety": "Location collection; match permission + Data Safety."
+  },
+  "billing": {
+    "sdk": "Google Play Billing",
+    "data_safety": "Purchase history handling; payments via Google Play."
+  },
+  "appsflyer": {
+    "sdk": "AppsFlyer",
+    "data_safety": "Attribution SDK; collects identifiers \u2014 declare sharing."
+  },
+  "facebook-android-sdk": {
+    "sdk": "Meta SDK",
+    "data_safety": "Collects identifiers; declare sharing with Meta."
+  },
+  "onesignal": {
+    "sdk": "OneSignal",
+    "data_safety": "Push + device identifiers."
+  },
+  "sentry": {
+    "sdk": "Sentry",
+    "data_safety": "Crash/error data may include device + user context."
+  },
+  "datastore": {
+    "sdk": "Jetpack DataStore (local)",
+    "data_safety": "Local storage only; normally no data collection to declare."
+  }
+}
