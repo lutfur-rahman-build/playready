@@ -1,16 +1,35 @@
-# PlayReady
+# PlayReady — Google Play Readiness Checker for Android Apps
 
-**Your app works. Is it publishable?**
+[![CI](https://github.com/lutfur-rahman-build/playready/actions/workflows/ci.yml/badge.svg)](https://github.com/lutfur-rahman-build/playready/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![No API key](https://img.shields.io/badge/API%20key-none-brightgreen.svg)](#honesty-rules)
 
-PlayReady checks your Android project (or `.aab`/`.apk`) against Google
-Play's rules *before* you upload — and tells you exactly what will get
-you rejected, in order, with the fix for each one.
+![PlayReady — Is your Android app ready for Google Play?](docs/assets/social-preview.png)
 
-No API. No API key. No upload. No dependencies. Your project never
-leaves your machine.
+**PlayReady is a free, open-source Google Play pre-submission checker
+for Android developers.** Before you upload your AAB to Play Console,
+PlayReady scans your Android project (or `.aab`/`.apk`) locally and
+tells you exactly what will get your app rejected: target SDK below
+the Play floor, sensitive permissions without declarations, missing
+privacy policy, Data Safety mismatches, wrong store-listing asset
+sizes, unsigned or 16 KB-misaligned native libraries — scored, in
+order, with the fix for each blocker.
+
+It also generates a **privacy policy + Data Safety draft** from your
+actual SDKs/permissions and a **12-tester, 14-day closed-test plan**
+for new personal developer accounts.
+
+No API. No API key. No upload. Zero dependencies (Python 3.10+).
+Your project never leaves your machine.
 
 ```bash
+git clone https://github.com/lutfur-rahman-build/playready.git
+cd playready
 python3 playready.py check ./my-android-app
+python3 playready.py fixpack ./my-android-app   # privacy/Data Safety drafts
+python3 playready.py testplan                   # 14-day closed-test plan
+python3 playready.py demo                       # see it catch a broken app
 ```
 
 ```
@@ -90,10 +109,39 @@ JSON report, and applies safe fixes with your approval.
 Python 3.10+. That's it. Clone and run:
 
 ```bash
-git clone <this-repo> && cd playready
+git clone https://github.com/lutfur-rahman-build/playready.git && cd playready
 python3 playready.py demo
 python3 tests/test_playready.py
 ```
+
+
+## FAQ — common Google Play rejection questions
+
+**Why was my app rejected / why can't I upload my AAB?**
+Common causes PlayReady checks locally: targetSdk below the current
+Play floor (API 36), placeholder `com.example` application ID,
+debuggable release build, missing Gradle wrapper, unsigned bundle,
+and native libraries without 16 KB page-size alignment.
+
+**How do I pass the 12-tester, 14-day closed test?**
+New personal accounts need 12+ testers opted in for 14 continuous
+days, real engagement, and a feedback→update trail. Recruit 16–18
+testers as buffer. `playready testplan` generates the tracker, daily
+tester tasks, feedback log, and production-access answer builder.
+
+**What should my Data Safety form say if I use AdMob / Firebase?**
+It must match the SDKs and permissions actually in your app.
+`playready fixpack` detects common SDKs (AdMob, Firebase Analytics,
+Crashlytics, Play Billing, …) and drafts Data Safety answers plus a
+privacy policy for you to review.
+
+**Does PlayReady need an API key or my Play Console login?**
+No. It reads local files only, works offline, and never asks for
+keystores, passwords, or tokens.
+
+**Can my AI coding agent use it?**
+Yes — `skills/playready/SKILL.md` follows the Agent Skills format
+for Claude Code, Codex, Cursor, and similar tools.
 
 ## Roadmap
 

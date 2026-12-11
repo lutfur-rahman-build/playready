@@ -1,4 +1,4 @@
-# PlayReady report — /home/hatch/workspace/your_files/CodeCalc-Android
+# PlayReady report — CodeCalc-Android (example)
 
 **Score: 50/100 · Verdict: NOT READY** (1 blocker, 7 warning) · rules verified 2026-12-11
 
